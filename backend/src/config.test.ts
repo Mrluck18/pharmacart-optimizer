@@ -3,11 +3,19 @@ import { loadConfig } from './config';
 
 describe('loadConfig', () => {
   it('usa i valori di default quando le variabili mancano', () => {
-    expect(loadConfig({})).toEqual({ port: 3000 });
+    expect(loadConfig({})).toEqual({
+      port: 3000,
+      mongodbUri: 'mongodb://localhost:27017/pharmacart',
+    });
   });
 
-  it('legge la porta dall’ambiente', () => {
-    expect(loadConfig({ PORT: '8080' })).toEqual({ port: 8080 });
+  it('legge porta e URI di MongoDB dall’ambiente', () => {
+    const env = { PORT: '8080', MONGODB_URI: 'mongodb+srv://user:pw@cluster.example/pharmacart' };
+
+    expect(loadConfig(env)).toEqual({
+      port: 8080,
+      mongodbUri: 'mongodb+srv://user:pw@cluster.example/pharmacart',
+    });
   });
 
   it('rifiuta una porta non numerica', () => {
@@ -18,5 +26,9 @@ describe('loadConfig', () => {
     expect(() => loadConfig({ PORT: '0' })).toThrow(/PORT/);
     expect(() => loadConfig({ PORT: '70000' })).toThrow(/PORT/);
     expect(() => loadConfig({ PORT: '80.5' })).toThrow(/PORT/);
+  });
+
+  it('rifiuta un URI che non è di MongoDB', () => {
+    expect(() => loadConfig({ MONGODB_URI: 'http://localhost:27017' })).toThrow(/MONGODB_URI/);
   });
 });

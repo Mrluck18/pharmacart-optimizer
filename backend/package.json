@@ -4,18 +4,20 @@
   "private": true,
   "description": "API Express, optimizer del carrello e validazione JIT",
   "scripts": {
-  "dev": "tsx watch --env-file=../.env src/server.ts",
-  "typecheck": "tsc --noEmit -p .",
-  "test": "jest"
+    "dev": "tsx watch --env-file=../.env src/server.ts",
+    "typecheck": "tsc --noEmit -p .",
+    "test": "jest"
   },
   "dependencies": {
     "@pharmacart/shared": "*",
     "express": "^5.3.0",
+    "mongoose": "^9.13.4",
     "zod": "^4.6.7"
   },
   "devDependencies": {
     "@types/express": "^5.0.6",
     "@types/supertest": "^7.2.1",
+    "mongodb-memory-server": "^12.0.0",
     "supertest": "^7.3.2",
     "tsx": "^4.23.15"
   }
